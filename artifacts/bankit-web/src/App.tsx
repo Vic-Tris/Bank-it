@@ -6,6 +6,8 @@ import { ThemeProvider } from "next-themes";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import { AppLayout } from "@/components/layout/app-layout";
 
+import Landing from "@/pages/landing";
+import Check from "@/pages/check";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
 import Verify from "@/pages/verify";
@@ -31,6 +33,13 @@ const queryClient = new QueryClient({
   },
 });
 
+function RootRoute() {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (user) return <Redirect to="/dashboard" />;
+  return <Landing />;
+}
+
 function ProtectedRoute({ component: Component, roles }: { component: any, roles?: string[] }) {
   const { user, isLoading } = useAuth();
   
@@ -51,10 +60,10 @@ function Router() {
       <Route path="/verify/:cplid" component={PublicVerify} />
       <Route path="/login" component={Login} />
       
-      <Route path="/">
-        {() => <Redirect to="/dashboard" />}
-      </Route>
-      
+      <Route path="/" component={RootRoute} />
+
+      <Route path="/check" component={Check} />
+
       <Route path="/dashboard">
         {() => <ProtectedRoute component={Dashboard} />}
       </Route>
