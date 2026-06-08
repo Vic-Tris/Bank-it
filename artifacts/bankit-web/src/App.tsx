@@ -19,6 +19,7 @@ import Tax from "@/pages/tax";
 import AuditLogs from "@/pages/audit";
 import Users from "@/pages/users";
 import Customers from "@/pages/customers";
+import CustomerDetail from "@/pages/customer-detail";
 import Accounts from "@/pages/accounts";
 import Settings from "@/pages/settings";
 import PublicVerify from "@/pages/public-verify";
@@ -90,6 +91,9 @@ function Router() {
       </Route>
       <Route path="/customers">
         {() => <ProtectedRoute component={Customers} />}
+      </Route>
+      <Route path="/customers/:id">
+        {() => <ProtectedRoute component={CustomerDetail} />}
       </Route>
       <Route path="/users">
         {() => <ProtectedRoute component={Users} roles={["admin"]} />}
