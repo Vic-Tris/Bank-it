@@ -1,35 +1,35 @@
 import { useLocation } from "wouter";
-import { Shield, Search, QrCode, Lock, Eye, BarChart2, ArrowRight, LogIn, LogOut as LogOutIcon } from "lucide-react";
+import { Shield, Search, QrCode, Lock, Eye, BarChart2, ArrowRight, LogIn, LogOut as LogOutIcon, ChevronRight } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 
 const FEATURES = [
   {
-    icon: <Search className="w-6 h-6 text-white" />,
+    icon: <Search className="w-5 h-5 text-primary" />,
     title: "Instant lookup",
     body: "Search by CPLID, reference, phone, or invoice. Results in milliseconds.",
   },
   {
-    icon: <QrCode className="w-6 h-6 text-white" />,
+    icon: <QrCode className="w-5 h-5 text-primary" />,
     title: "QR confirmation",
     body: "Every transaction gets a globally-unique CPLID and a scannable QR code.",
   },
   {
-    icon: <Lock className="w-6 h-6 text-white" />,
+    icon: <Lock className="w-5 h-5 text-primary" />,
     title: "Role-based access",
     body: "Sales reps verify. Account officers report. Admins move money. Cleanly separated.",
   },
   {
-    icon: <Eye className="w-6 h-6 text-white" />,
+    icon: <Eye className="w-5 h-5 text-primary" />,
     title: "Field masking",
     body: "Public verifications never reveal totals, balances, or tax data.",
   },
   {
-    icon: <BarChart2 className="w-6 h-6 text-white" />,
+    icon: <BarChart2 className="w-5 h-5 text-primary" />,
     title: "Audit-ready",
     body: "Every lookup, transfer, and permission change is logged automatically.",
   },
   {
-    icon: <Shield className="w-6 h-6 text-white" />,
+    icon: <Shield className="w-5 h-5 text-primary" />,
     title: "Built on Cloud",
     body: "JWT auth, RLS, encrypted at rest. Production-grade from day one.",
   },
@@ -40,337 +40,152 @@ export default function Landing() {
   const { user, logout } = useAuth();
 
   return (
-    <div style={{ fontFamily: "'Inter', system-ui, sans-serif" }} className="min-h-screen">
+    <div className="min-h-screen bg-background text-foreground">
 
-      {/* ── Hero (dark navy gradient) ── */}
-      <div
-        style={{
-          background: "linear-gradient(160deg, #0a1628 0%, #0d2144 40%, #0f3060 70%, #1a4a8a 100%)",
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {/* Navbar */}
-        <nav
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "20px 28px",
-            borderBottom: "1px solid rgba(255,255,255,0.07)",
-          }}
-        >
-          {/* Logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 10,
-                background: "#1e40af",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Shield className="w-5 h-5 text-white" />
-            </div>
-            <span style={{ color: "white", fontWeight: 700, fontSize: 18, letterSpacing: "-0.3px" }}>
-              Bankit
-            </span>
+      {/* ── Navbar ── */}
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-border/50 sticky top-0 bg-background/80 backdrop-blur-sm z-10">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <Shield className="w-4 h-4 text-primary-foreground" />
           </div>
-
-          {/* Right nav */}
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <button
-              onClick={() => setLocation("/check")}
-              style={{
-                background: "none",
-                border: "none",
-                color: "rgba(255,255,255,0.75)",
-                fontSize: 15,
-                cursor: "pointer",
-                fontWeight: 500,
-                padding: "4px 8px",
-              }}
-            >
-              Verify
-            </button>
-
-            {user ? (
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button
-                  onClick={() => setLocation("/dashboard")}
-                  style={{
-                    background: "#1d4ed8",
-                    border: "none",
-                    color: "white",
-                    fontSize: 14,
-                    fontWeight: 600,
-                    padding: "9px 20px",
-                    borderRadius: 8,
-                    cursor: "pointer",
-                  }}
-                >
-                  Dashboard
-                </button>
-                <button
-                  onClick={() => logout()}
-                  style={{
-                    background: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    color: "rgba(255,255,255,0.7)",
-                    fontSize: 13,
-                    fontWeight: 500,
-                    padding: "8px 14px",
-                    borderRadius: 8,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                  }}
-                >
-                  <LogOutIcon className="w-3.5 h-3.5" />
-                  Sign out
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setLocation("/login")}
-                style={{
-                  background: "#1d4ed8",
-                  border: "none",
-                  color: "white",
-                  fontSize: 14,
-                  fontWeight: 600,
-                  padding: "9px 22px",
-                  borderRadius: 8,
-                  cursor: "pointer",
-                }}
-              >
-                Sign in
-              </button>
-            )}
-          </div>
-        </nav>
-
-        {/* Hero content */}
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-            padding: "60px 24px 80px",
-          }}
-        >
-          {/* Trust badge */}
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 7,
-              border: "1px solid rgba(255,255,255,0.2)",
-              borderRadius: 999,
-              padding: "6px 16px",
-              marginBottom: 36,
-              color: "rgba(255,255,255,0.8)",
-              fontSize: 13,
-              fontWeight: 500,
-              backdropFilter: "blur(4px)",
-              background: "rgba(255,255,255,0.05)",
-            }}
-          >
-            <Shield className="w-3.5 h-3.5" />
-            Built for trust
-          </div>
-
-          {/* Headline */}
-          <h1
-            style={{
-              color: "white",
-              fontWeight: 800,
-              fontSize: "clamp(36px, 6vw, 60px)",
-              lineHeight: 1.1,
-              letterSpacing: "-1px",
-              maxWidth: 680,
-              margin: "0 0 24px",
-            }}
-          >
-            Verify every payment.{" "}
-            <br />
-            Expose nothing else.
-          </h1>
-
-          {/* Subtext */}
-          <p
-            style={{
-              color: "rgba(255,255,255,0.6)",
-              fontSize: 18,
-              lineHeight: 1.65,
-              maxWidth: 480,
-              margin: "0 0 48px",
-            }}
-          >
-            Bankit gives your sales team a single ID to confirm any customer
-            payment — without revealing balances, revenue, or financial reports.
-          </p>
-
-          {/* CTAs */}
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
-            <button
-              onClick={() => setLocation("/check")}
-              style={{
-                background: "white",
-                border: "none",
-                color: "#0d2144",
-                fontSize: 16,
-                fontWeight: 700,
-                padding: "14px 28px",
-                borderRadius: 10,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
-              }}
-            >
-              Verify a payment
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => setLocation(user ? "/dashboard" : "/login")}
-              style={{
-                background: "rgba(255,255,255,0.08)",
-                border: "1px solid rgba(255,255,255,0.2)",
-                color: "white",
-                fontSize: 16,
-                fontWeight: 600,
-                padding: "14px 28px",
-                borderRadius: 10,
-                cursor: "pointer",
-                backdropFilter: "blur(4px)",
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <LogIn className="w-4 h-4" />
-              Staff sign in
-            </button>
-          </div>
+          <span className="font-bold text-lg tracking-tight text-foreground">Bankit</span>
         </div>
-      </div>
 
-      {/* ── Features section (light background) ── */}
-      <div style={{ background: "#f8fafc", padding: "72px 24px 80px" }}>
-        <div style={{ maxWidth: 600, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 52 }}>
-            <p style={{ color: "#6b7280", fontSize: 13, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>
-              Platform features
-            </p>
-            <h2 style={{ color: "#0f172a", fontWeight: 800, fontSize: 30, letterSpacing: "-0.5px", margin: 0 }}>
-              Everything your team needs
-            </h2>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setLocation("/check")}
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5"
+          >
+            Verify
+          </button>
+
+          {user ? (
+            <>
+              <button
+                onClick={() => setLocation("/dashboard")}
+                className="text-sm font-semibold bg-primary text-primary-foreground px-4 py-2 rounded-md hover:opacity-90 transition-opacity"
+              >
+                Dashboard
+              </button>
+              <button
+                onClick={() => logout()}
+                className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-md px-3 py-2 transition-colors"
+              >
+                <LogOutIcon className="w-3.5 h-3.5" />
+                Sign out
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => setLocation("/login")}
+              className="text-sm font-semibold bg-primary text-primary-foreground px-5 py-2 rounded-md hover:opacity-90 transition-opacity"
+            >
+              Sign in
+            </button>
+          )}
+        </div>
+      </nav>
+
+      {/* ── Hero ── */}
+      <section className="relative flex flex-col items-center justify-center text-center px-6 py-28 overflow-hidden">
+        {/* Subtle radial glow behind headline */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 50% 40%, hsl(150 100% 40% / 0.08) 0%, transparent 70%)",
+          }}
+        />
+
+        {/* Trust badge */}
+        <div className="inline-flex items-center gap-2 border border-border rounded-full px-4 py-1.5 mb-8 text-xs font-medium text-muted-foreground bg-muted/30">
+          <Shield className="w-3 h-3 text-primary" />
+          Built for trust
+        </div>
+
+        {/* Headline */}
+        <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-2xl mb-6 text-foreground">
+          Verify every payment.{" "}
+          <span className="text-primary">Expose nothing else.</span>
+        </h1>
+
+        {/* Subtext */}
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-md mb-10">
+          Bankit gives your sales team a single ID to confirm any customer payment —
+          without revealing balances, revenue, or financial reports.
+        </p>
+
+        {/* CTAs */}
+        <div className="flex flex-wrap gap-3 justify-center">
+          <button
+            onClick={() => setLocation("/check")}
+            className="flex items-center gap-2 bg-primary text-primary-foreground font-semibold text-base px-7 py-3.5 rounded-lg hover:opacity-90 transition-opacity shadow-lg shadow-primary/20"
+          >
+            Verify a payment
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setLocation(user ? "/dashboard" : "/login")}
+            className="flex items-center gap-2 border border-border text-foreground font-semibold text-base px-7 py-3.5 rounded-lg hover:bg-muted/40 transition-colors"
+          >
+            <LogIn className="w-4 h-4" />
+            Staff sign in
+          </button>
+        </div>
+      </section>
+
+      {/* ── Features ── */}
+      <section className="px-6 py-20 border-t border-border/50">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-3">Platform features</p>
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">Everything your team needs</h2>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="flex flex-col gap-3">
             {FEATURES.map((f) => (
               <div
                 key={f.title}
-                style={{
-                  background: "white",
-                  borderRadius: 16,
-                  padding: "24px 28px",
-                  display: "flex",
-                  gap: 20,
-                  alignItems: "flex-start",
-                  boxShadow: "0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04)",
-                }}
+                className="flex items-start gap-5 p-5 rounded-xl border border-border bg-card hover:border-primary/30 transition-colors group"
               >
-                <div
-                  style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: 14,
-                    background: "#0d2144",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
-                >
+                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
                   {f.icon}
                 </div>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 17, color: "#0f172a", marginBottom: 6 }}>
-                    {f.title}
-                  </div>
-                  <div style={{ color: "#6b7280", fontSize: 15, lineHeight: 1.55 }}>
-                    {f.body}
-                  </div>
+                  <div className="font-semibold text-sm text-foreground mb-1">{f.title}</div>
+                  <div className="text-sm text-muted-foreground leading-relaxed">{f.body}</div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── Footer CTA ── */}
-      <div
-        style={{
-          background: "#0a1628",
-          padding: "60px 24px",
-          textAlign: "center",
-        }}
-      >
-        <h2 style={{ color: "white", fontWeight: 800, fontSize: 28, marginBottom: 12, letterSpacing: "-0.5px" }}>
-          Ready to get started?
-        </h2>
-        <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 16, marginBottom: 32, maxWidth: 380, margin: "0 auto 32px" }}>
+      <section className="border-t border-border/50 px-6 py-20 text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground mb-3">Ready to get started?</h2>
+        <p className="text-muted-foreground mb-8 max-w-sm mx-auto">
           Sign in to your staff account or verify a payment right now — no account needed.
         </p>
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+        <div className="flex gap-3 justify-center flex-wrap">
           <button
             onClick={() => setLocation("/check")}
-            style={{
-              background: "#1d4ed8",
-              border: "none",
-              color: "white",
-              fontSize: 15,
-              fontWeight: 600,
-              padding: "12px 24px",
-              borderRadius: 9,
-              cursor: "pointer",
-            }}
+            className="bg-primary text-primary-foreground font-semibold px-6 py-2.5 rounded-lg text-sm hover:opacity-90 transition-opacity"
           >
             Verify a payment
           </button>
           <button
             onClick={() => setLocation(user ? "/dashboard" : "/login")}
-            style={{
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.2)",
-              color: "rgba(255,255,255,0.8)",
-              fontSize: 15,
-              fontWeight: 600,
-              padding: "12px 24px",
-              borderRadius: 9,
-              cursor: "pointer",
-            }}
+            className="border border-border text-foreground font-semibold px-6 py-2.5 rounded-lg text-sm hover:bg-muted/40 transition-colors"
           >
             {user ? "Go to dashboard" : "Staff sign in"}
           </button>
         </div>
 
-        <p style={{ color: "rgba(255,255,255,0.2)", fontSize: 13, marginTop: 48 }}>
+        <p className="text-muted-foreground/40 text-xs mt-14">
           © {new Date().getFullYear()} Bankit · Payment Operations Terminal
         </p>
-      </div>
+      </section>
     </div>
   );
 }

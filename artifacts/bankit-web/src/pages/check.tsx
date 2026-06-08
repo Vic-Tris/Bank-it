@@ -24,168 +24,130 @@ export default function PublicCheck() {
     }
   };
 
-  const statusIcon = (status: string) => {
-    if (status === "verified") return <CheckCircle2 className="w-8 h-8" style={{ color: "#16a34a" }} />;
-    if (status === "failed") return <XCircle className="w-8 h-8" style={{ color: "#dc2626" }} />;
-    return <Clock className="w-8 h-8" style={{ color: "#d97706" }} />;
-  };
+  const STATUS = {
+    verified: { icon: <CheckCircle2 className="w-7 h-7 text-primary" />, label: "Verified",  labelClass: "text-primary" },
+    failed:   { icon: <XCircle    className="w-7 h-7 text-destructive" />, label: "Failed",    labelClass: "text-destructive" },
+    pending:  { icon: <Clock      className="w-7 h-7 text-yellow-400" />,  label: "Pending",   labelClass: "text-yellow-400" },
+  } as const;
 
-  const statusLabel: Record<string, { label: string; color: string; bg: string }> = {
-    verified: { label: "Verified", color: "#15803d", bg: "#f0fdf4" },
-    failed:   { label: "Failed",   color: "#b91c1c", bg: "#fef2f2" },
-    pending:  { label: "Pending",  color: "#b45309", bg: "#fffbeb" },
-  };
+  const s = result ? (STATUS[result.status as keyof typeof STATUS] ?? STATUS.pending) : null;
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(160deg, #0a1628 0%, #0d2144 50%, #0f3060 100%)",
-        display: "flex",
-        flexDirection: "column",
-        fontFamily: "'Inter', system-ui, sans-serif",
-      }}
-    >
-      {/* Navbar */}
-      <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 28px" }}>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+
+      {/* ── Navbar ── */}
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-border/50">
         <button
           onClick={() => setLocation("/")}
-          style={{ display: "flex", alignItems: "center", gap: 10, background: "none", border: "none", cursor: "pointer" }}
+          className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
         >
-          <div style={{ width: 34, height: 34, borderRadius: 9, background: "#1e40af", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Shield className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <Shield className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span style={{ color: "white", fontWeight: 700, fontSize: 17 }}>Bankit</span>
+          <span className="font-bold text-lg tracking-tight">Bankit</span>
         </button>
 
         <button
           onClick={() => setLocation("/")}
-          style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.75)", fontSize: 13, fontWeight: 500, padding: "7px 14px", borderRadius: 7, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}
+          className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-md px-3 py-1.5 transition-colors"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back
         </button>
       </nav>
 
-      {/* Content */}
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "40px 20px" }}>
-        <div style={{ width: "100%", maxWidth: 480 }}>
+      {/* ── Content ── */}
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md">
+
           {/* Header */}
-          <div style={{ textAlign: "center", marginBottom: 36 }}>
-            <div style={{ width: 56, height: 56, borderRadius: 16, background: "#1e40af", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
-              <Search className="w-7 h-7 text-white" />
+          <div className="text-center mb-8">
+            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-5">
+              <Search className="w-7 h-7 text-primary" />
             </div>
-            <h1 style={{ color: "white", fontWeight: 800, fontSize: 28, margin: "0 0 10px", letterSpacing: "-0.5px" }}>
-              Verify a Payment
-            </h1>
-            <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 15, margin: 0 }}>
-              Enter a CPLID, reference number, or phone number to confirm a payment.
+            <h1 className="text-2xl font-bold tracking-tight mb-2">Verify a Payment</h1>
+            <p className="text-muted-foreground text-sm">
+              Enter a CPLID, reference number, or phone number.
             </p>
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleVerify}>
-            <div style={{ display: "flex", gap: 10 }}>
-              <input
-                type="text"
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder="BKT-XXXXXXXX, REF-XXXX, or 080..."
-                style={{
-                  flex: 1,
-                  padding: "14px 16px",
-                  borderRadius: 10,
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  background: "rgba(255,255,255,0.07)",
-                  color: "white",
-                  fontSize: 15,
-                  outline: "none",
-                  backdropFilter: "blur(4px)",
-                  fontFamily: "inherit",
-                }}
-              />
-              <button
-                type="submit"
-                disabled={!query.trim() || verifyMutation.isPending}
-                style={{
-                  background: "#1d4ed8",
-                  border: "none",
-                  color: "white",
-                  fontSize: 15,
-                  fontWeight: 600,
-                  padding: "14px 20px",
-                  borderRadius: 10,
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  opacity: (!query.trim() || verifyMutation.isPending) ? 0.6 : 1,
-                  transition: "opacity 0.15s",
-                }}
-              >
-                {verifyMutation.isPending ? "..." : <><Search className="w-4 h-4" /><ArrowRight className="w-4 h-4" /></>}
-              </button>
-            </div>
+          {/* Search form */}
+          <form onSubmit={handleVerify} className="flex gap-2 mb-4">
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="BKT-XXXXXXXX, REF-XXXX, 080..."
+              className="flex-1 bg-card border border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all font-mono"
+            />
+            <button
+              type="submit"
+              disabled={!query.trim() || verifyMutation.isPending}
+              className="flex items-center gap-1.5 bg-primary text-primary-foreground font-semibold px-4 py-3 rounded-lg text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+            >
+              {verifyMutation.isPending
+                ? <span className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                : <><Search className="w-4 h-4" /><ArrowRight className="w-3.5 h-3.5" /></>
+              }
+            </button>
           </form>
 
           {/* Error */}
           {error && (
-            <div style={{ marginTop: 20, background: "rgba(220,38,38,0.12)", border: "1px solid rgba(220,38,38,0.25)", borderRadius: 10, padding: "14px 18px", color: "#fca5a5", fontSize: 14 }}>
+            <div className="border border-destructive/30 bg-destructive/10 text-destructive rounded-lg px-4 py-3 text-sm mb-4">
               {error}
             </div>
           )}
 
           {/* Result */}
-          {result && (() => {
-            const s = statusLabel[result.status] ?? statusLabel.pending;
-            return (
-              <div style={{ marginTop: 20, background: "white", borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 32px rgba(0,0,0,0.3)" }}>
-                {/* Status bar */}
-                <div style={{ background: s.bg, padding: "20px 24px", display: "flex", alignItems: "center", gap: 14, borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
-                  {statusIcon(result.status)}
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: 18, color: s.color }}>{s.label}</div>
-                    <div style={{ color: "#6b7280", fontSize: 13 }}>Payment {result.status}</div>
-                  </div>
-                </div>
-
-                {/* Details */}
-                <div style={{ padding: "20px 24px" }}>
-                  {[
-                    { label: "CPLID", value: result.cplid },
-                    { label: "Amount", value: formatCurrency(result.amount) },
-                    { label: "Date", value: formatDate(result.date) },
-                    { label: "Reference", value: result.referenceNumber },
-                    result.customerName && { label: "Customer", value: result.customerName },
-                    result.verifiedBy && { label: "Verified By", value: result.verifiedBy },
-                  ].filter(Boolean).map((row: any) => (
-                    <div key={row.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f1f5f9" }}>
-                      <span style={{ color: "#6b7280", fontSize: 14 }}>{row.label}</span>
-                      <span style={{ fontWeight: 600, fontSize: 14, color: "#0f172a", fontFamily: row.label === "CPLID" || row.label === "Reference" ? "monospace" : "inherit" }}>
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ padding: "12px 24px 20px" }}>
-                  <button
-                    onClick={() => { setResult(null); setQuery(""); }}
-                    style={{ width: "100%", background: "#f1f5f9", border: "none", color: "#475569", fontSize: 14, fontWeight: 600, padding: "11px", borderRadius: 8, cursor: "pointer" }}
-                  >
-                    Verify another payment
-                  </button>
+          {result && s && (
+            <div className="border border-border rounded-xl overflow-hidden bg-card mt-4">
+              {/* Status bar */}
+              <div className="flex items-center gap-3 px-5 py-4 border-b border-border bg-muted/20">
+                {s.icon}
+                <div>
+                  <div className={`font-bold text-base ${s.labelClass}`}>{s.label}</div>
+                  <div className="text-xs text-muted-foreground">Payment {result.status}</div>
                 </div>
               </div>
-            );
-          })()}
 
-          {/* Staff sign in link */}
+              {/* Details */}
+              <div className="px-5 py-4 space-y-3">
+                {([
+                  { label: "CPLID",      value: result.cplid,           mono: true  },
+                  { label: "Amount",     value: formatCurrency(result.amount)        },
+                  { label: "Date",       value: formatDate(result.date)              },
+                  { label: "Reference",  value: result.referenceNumber,  mono: true  },
+                  result.customerName && { label: "Customer",  value: result.customerName              },
+                  result.verifiedBy  && { label: "Verified By", value: result.verifiedBy             },
+                ] as any[]).filter(Boolean).map((row: any) => (
+                  <div key={row.label} className="flex items-center justify-between gap-4">
+                    <span className="text-xs text-muted-foreground">{row.label}</span>
+                    <span className={`text-sm font-semibold text-foreground text-right ${row.mono ? "font-mono" : ""}`}>
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="px-5 pb-5">
+                <button
+                  onClick={() => { setResult(null); setQuery(""); }}
+                  className="w-full bg-muted/40 hover:bg-muted/60 border border-border text-muted-foreground hover:text-foreground font-medium text-sm py-2.5 rounded-lg transition-colors"
+                >
+                  Verify another payment
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Staff link */}
           {!result && (
-            <p style={{ textAlign: "center", marginTop: 32, color: "rgba(255,255,255,0.4)", fontSize: 13 }}>
+            <p className="text-center text-xs text-muted-foreground/60 mt-8">
               Staff?{" "}
               <button
                 onClick={() => setLocation("/login")}
-                style={{ background: "none", border: "none", color: "rgba(255,255,255,0.65)", fontSize: 13, fontWeight: 600, cursor: "pointer", textDecoration: "underline" }}
+                className="text-muted-foreground font-semibold hover:text-foreground transition-colors underline underline-offset-2"
               >
                 Sign in to your account
               </button>
