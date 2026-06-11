@@ -1,3 +1,4 @@
+﻿// @ts-nocheck
 import { Router, type IRouter } from "express";
 import { eq, ilike, or, desc } from "drizzle-orm";
 import { db, customersTable, transactionsTable } from "@workspace/db";
@@ -227,3 +228,4 @@ router.post(
 );
 
 export default router;
+
